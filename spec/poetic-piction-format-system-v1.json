@@ -1,0 +1,436 @@
+{
+  "schema_version": "poetic-piction/format-system-v1.0",
+  "document_type": "editorial-format-registry",
+  "document_status": "proposed",
+  "source_alignment": {
+    "parent_project": "Song Soliloquy",
+    "parent_schema": "song-soliloquy/v1.1",
+    "project_reference": "SONG_SOLILOQUY_MASTER_SPEC_V5",
+    "role": "SIGHT",
+    "pipeline": [
+      "LYRIC SOURCE",
+      "SONG SOLILOQUY / SUPPORT",
+      "POETIC PICTION / SIGHT",
+      "AFTER EFFECTS / MOTION"
+    ],
+    "governing_rule": "The writing determines the visual. The visual never becomes evidence for the writing."
+  },
+  "brand": {
+    "parent": "Song Soliloquy",
+    "series": "Poetic Piction",
+    "series_tagline": "See the bar. Read the picture.",
+    "shared_layout_language": "Lyric Spine"
+  },
+  "architecture": {
+    "format": "The main editorial question an installment answers.",
+    "scope": "How much source material it uses.",
+    "sequence": "The order in which lyric, imagery, and annotations are revealed.",
+    "treatment": "Static board, carousel, motion, or interactive.",
+    "canvas": "Composition ratio and working dimensions.",
+    "annotation_layers": "Supported analytical or visual overlays.",
+    "naming_rule": "Do not create a new public sub-series for every combination of format, scope, sequence, treatment, canvas, and annotation layer."
+  },
+  "formats": [
+    {
+      "id": "bar-anatomy",
+      "code": "BA",
+      "name": "Bar Anatomy",
+      "family": "analysis",
+      "tagline": "See how the bar works.",
+      "editorial_question": "How do the images and ideas inside this bar work together?",
+      "default_scope": "single-bar",
+      "allowed_scopes": [
+        "single-bar",
+        "couplet"
+      ],
+      "default_sequence": "read-first",
+      "layout": "lyric-spine",
+      "primary_layers": [
+        "figurative-language",
+        "images"
+      ],
+      "optional_layers": [
+        "entendres",
+        "sound",
+        "connections",
+        "references"
+      ],
+      "guardrail": "Do not manufacture enough devices to fill the template."
+    },
+    {
+      "id": "rhyme-map",
+      "code": "RM",
+      "name": "Rhyme Map",
+      "family": "analysis",
+      "tagline": "Follow the sound.",
+      "editorial_question": "Which sound units recur, and where do they connect?",
+      "default_scope": "passage",
+      "allowed_scopes": [
+        "single-bar",
+        "couplet",
+        "passage",
+        "verse"
+      ],
+      "default_sequence": "layer-reveal",
+      "layout": "sound-map",
+      "primary_layers": [
+        "sound"
+      ],
+      "optional_layers": [
+        "connections"
+      ],
+      "guardrail": "Pronunciation, stress, and placement should be checked against the recording before rhyme claims are treated as confirmed."
+    },
+    {
+      "id": "meaning-layers",
+      "code": "ML",
+      "name": "Meaning Layers",
+      "family": "analysis",
+      "tagline": "One phrase. More than one reading.",
+      "editorial_question": "What distinct meanings are supported by the same wording?",
+      "default_scope": "single-bar",
+      "allowed_scopes": [
+        "single-bar",
+        "couplet",
+        "passage"
+      ],
+      "default_sequence": "layer-reveal",
+      "layout": "branching-readings",
+      "primary_layers": [
+        "entendres",
+        "images"
+      ],
+      "optional_layers": [
+        "figurative-language",
+        "references"
+      ],
+      "guardrail": "Alternate illustrations do not automatically establish distinct meanings; E2/E3 claims require evidence."
+    },
+    {
+      "id": "bar-connections",
+      "code": "BC",
+      "name": "Bar Connections",
+      "family": "analysis",
+      "tagline": "Follow the thought.",
+      "editorial_question": "How does one bar prepare, extend, oppose, or revisit another?",
+      "default_scope": "couplet",
+      "allowed_scopes": [
+        "couplet",
+        "passage",
+        "verse"
+      ],
+      "default_sequence": "layer-reveal",
+      "layout": "connected-lyric-spine",
+      "primary_layers": [
+        "connections"
+      ],
+      "optional_layers": [
+        "figurative-language",
+        "entendres",
+        "images",
+        "sound"
+      ],
+      "guardrail": "A shared rhyme alone does not establish setup/payoff, callback, continuation, or causality."
+    },
+    {
+      "id": "reference-frame",
+      "code": "RF",
+      "name": "Reference Frame",
+      "family": "analysis",
+      "tagline": "See what the line points to.",
+      "editorial_question": "What outside reference makes this wording more meaningful?",
+      "default_scope": "single-bar",
+      "allowed_scopes": [
+        "single-bar",
+        "couplet",
+        "passage"
+      ],
+      "default_sequence": "read-first",
+      "layout": "reference-panel",
+      "primary_layers": [
+        "references",
+        "images"
+      ],
+      "optional_layers": [
+        "figurative-language",
+        "entendres"
+      ],
+      "guardrail": "Keep factual context separate from visual or analytical interpretation."
+    },
+    {
+      "id": "verse-atlas",
+      "code": "VA",
+      "name": "Verse Atlas",
+      "family": "analysis",
+      "tagline": "Map the bigger picture.",
+      "editorial_question": "How do imagery, motifs, and ideas develop across a passage or verse?",
+      "default_scope": "passage",
+      "allowed_scopes": [
+        "passage",
+        "verse"
+      ],
+      "default_sequence": "layer-reveal",
+      "layout": "sectioned-lyric-map",
+      "primary_layers": [
+        "connections",
+        "figurative-language",
+        "images"
+      ],
+      "optional_layers": [
+        "sound",
+        "entendres",
+        "references"
+      ],
+      "guardrail": "Do not compress a long verse into an unreadable single card; identify excerpts honestly."
+    },
+    {
+      "id": "guess-the-bar",
+      "code": "GB",
+      "name": "Guess the Bar",
+      "family": "participation",
+      "tagline": "Read the picture. Name the bar.",
+      "editorial_question": "Can the viewer connect this visual interpretation to the source lyric?",
+      "default_scope": "single-bar",
+      "allowed_scopes": [
+        "single-bar",
+        "couplet"
+      ],
+      "default_sequence": "picture-first",
+      "layout": "clue-to-reveal",
+      "primary_layers": [
+        "images"
+      ],
+      "optional_layers": [
+        "figurative-language",
+        "entendres",
+        "connections"
+      ],
+      "guardrail": "Hide the answer in the opening treatment, not in the source record."
+    },
+    {
+      "id": "one-bar-two-pictures",
+      "code": "TP",
+      "name": "One Bar, Two Pictures",
+      "family": "participation",
+      "tagline": "Same words. Different visions.",
+      "editorial_question": "Which of two visual treatments better captures the unchanged lyric?",
+      "default_scope": "single-bar",
+      "allowed_scopes": [
+        "single-bar",
+        "couplet"
+      ],
+      "default_sequence": "read-first",
+      "layout": "split-interpretation",
+      "primary_layers": [
+        "images"
+      ],
+      "optional_layers": [
+        "figurative-language",
+        "entendres"
+      ],
+      "guardrail": "Two pictures do not automatically prove a double entendre."
+    }
+  ],
+  "scopes": [
+    {
+      "id": "single-bar",
+      "name": "Single Bar",
+      "rule": "One musical bar when verified; one transcript line is not automatically one bar."
+    },
+    {
+      "id": "couplet",
+      "name": "Couplet",
+      "rule": "Two connected bars or a verified two-line poetic unit."
+    },
+    {
+      "id": "passage",
+      "name": "Passage",
+      "rule": "Selected multi-line excerpt; preserve source order and identify omissions."
+    },
+    {
+      "id": "verse",
+      "name": "Verse",
+      "rule": "Entire sourced verse displayed across as much space as readability requires."
+    }
+  ],
+  "sequences": [
+    {
+      "id": "read-first",
+      "name": "Read First",
+      "steps": [
+        "Artist/song credit + exact excerpt",
+        "Selected annotations",
+        "Connected imagery/context",
+        "Complete readable board"
+      ]
+    },
+    {
+      "id": "picture-first",
+      "name": "Picture First",
+      "steps": [
+        "Visual clue",
+        "Audience question",
+        "Exact lyric + artist/song reveal",
+        "Mapped explanation"
+      ]
+    },
+    {
+      "id": "layer-reveal",
+      "name": "Layer Reveal",
+      "steps": [
+        "Artist/song credit + exact excerpt",
+        "First supported layer",
+        "Additional supported layers",
+        "Complete readable board"
+      ]
+    }
+  ],
+  "treatments": [
+    {
+      "id": "static-board",
+      "name": "Static Board"
+    },
+    {
+      "id": "carousel",
+      "name": "Carousel"
+    },
+    {
+      "id": "motion",
+      "name": "Motion"
+    },
+    {
+      "id": "interactive",
+      "name": "Interactive"
+    }
+  ],
+  "canvases": [
+    {
+      "id": "portrait",
+      "ratio": "4:5",
+      "working_width_px": 1080,
+      "working_height_px": 1350
+    },
+    {
+      "id": "vertical",
+      "ratio": "9:16",
+      "working_width_px": 1080,
+      "working_height_px": 1920
+    },
+    {
+      "id": "landscape",
+      "ratio": "16:9",
+      "working_width_px": 1920,
+      "working_height_px": 1080
+    }
+  ],
+  "visual_system": {
+    "base_palette": {
+      "background": "#0B141A",
+      "lyric_text": "#F5F1E8",
+      "secondary_text": "#A8B6BF"
+    },
+    "layers": {
+      "sound": {
+        "treatment": "Sound-span underlines + rhyme-family identifiers",
+        "colors": {
+          "A": "#40C4EA",
+          "B": "#F47682",
+          "C": "#6DD29B"
+        }
+      },
+      "figurative-language": {
+        "treatment": "Amber highlight + explicit device label",
+        "color": "#E9B85D"
+      },
+      "entendres": {
+        "treatment": "Violet E2/E3 badge + branched readings",
+        "color": "#B89CF4"
+      },
+      "connections": {
+        "treatment": "Labeled brackets/arrows in a dedicated margin",
+        "color": "#D8E0E5"
+      },
+      "references": {
+        "treatment": "Context panel with source note and exact phrase anchor"
+      },
+      "images": {
+        "treatment": "Stems from exact phrase anchors to image modules"
+      }
+    },
+    "relationship_types": [
+      {
+        "id": "setup-payoff",
+        "label": "Setup -> Payoff"
+      },
+      {
+        "id": "continuation",
+        "label": "Continuation"
+      },
+      {
+        "id": "contrast",
+        "label": "Contrast"
+      },
+      {
+        "id": "callback",
+        "label": "Callback"
+      }
+    ],
+    "website_control_groups": {
+      "Sound": [
+        "sound"
+      ],
+      "Meaning": [
+        "figurative-language",
+        "entendres",
+        "references",
+        "images"
+      ],
+      "Connections": [
+        "connections"
+      ]
+    }
+  },
+  "editorial_states": [
+    "candidate",
+    "accepted",
+    "rejected",
+    "unresolved"
+  ],
+  "naming": {
+    "public_series_format": "Poetic Piction / {Format Name}",
+    "public_episode_title": "{Editorial Hook}",
+    "source_credit": "{Artist} - {Song}",
+    "episode_id_pattern": "PP-{three_digit_number}",
+    "asset_filename_pattern": "pp-{number}-{artist-slug}-{song-slug}-{format-code}-{canvas}-{sequence}-v{revision}.{extension}"
+  },
+  "integration_boundary": {
+    "consumes": [
+      "lyrics",
+      "bar_analysis",
+      "figurative_language",
+      "entendres",
+      "key_bars",
+      "hottest_bar",
+      "references",
+      "themes",
+      "technical_notes"
+    ],
+    "does_not_modify": [
+      "spec/SONG_SOLILOQUY_MASTER_SPEC_V5.md",
+      "spec/song-soliloquy.schema.json"
+    ],
+    "persistence_rule": "Poetic Piction study/configuration records are derivative and remain separate from canonical song-analysis JSON."
+  },
+  "quality_gates": [
+    "Use sourced lyric text only.",
+    "Preserve exact source line and phrase anchoring.",
+    "Keep commentary outside lyric quotations.",
+    "Do not confuse transcript line wrapping with musical bar boundaries.",
+    "Distinguish evidence-backed meanings from possible visual treatments.",
+    "Keep pronunciation-dependent rhyme claims provisional until checked against audio.",
+    "Keep sourced facts separate from interpretation.",
+    "Every connector must have a correct anchor and intelligible role.",
+    "Prioritize readability over fitting all annotations into one view.",
+    "Credit the artist and song in the revealed composition."
+  ]
+}
