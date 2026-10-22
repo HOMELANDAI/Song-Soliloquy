@@ -33,14 +33,24 @@ SONG SOLILOQUY ANALYSIS ENGINE
           v
 CANONICAL JSON — song-soliloquy/v1.1
           |
-   +------+------+----------------+
-   |             |                |
-   v             v                v
-WEBSITE      NOTEBOOKLM        YOUTUBE / VIDEO
-renderer     source pack       script & visuals
-   |
-   v
-CATALOG / KNOWLEDGE GRAPH
+          v
+POETIC PICTION / SIGHT
+anchored visual interpretation
+          |
+     +----+--------------------------+
+     |                               |
+     v                               v
+WEBSITE / INTERACTIVE           AFTER EFFECTS / MOTION
+renderer + study views          animation + compositing
+     |
+     +-------------+-----------------+
+                   |
+                   v
+          NOTEBOOKLM / YOUTUBE
+          discussion + media
+                   |
+                   v
+        CATALOG / KNOWLEDGE GRAPH
 related songs + references + rankings + discovery
 ```
 
@@ -109,6 +119,37 @@ The analysis produces a title, opening hook, thesis, three strongest talking poi
 
 Each record receives SEO title, sub-160-character description, canonical-style slug, tags, and related-song comparison points.
 
+### 4.10 Poetic Piction visual interpretation layer
+
+Poetic Piction is the **SIGHT** engine downstream of Song Soliloquy analysis.
+
+The preferred evidence order is:
+
+```text
+LYRIC SOURCE -> SONG SOLILOQUY / SUPPORT -> POETIC PICTION / SIGHT -> AFTER EFFECTS / MOTION
+```
+
+Song Soliloquy determines what the writing supports. Poetic Piction translates that supported meaning into visual structure. After Effects / Motion Director determines how that visual structure moves.
+
+Poetic Piction uses the **Lyric Spine** as its shared layout language and supports eight editorial formats:
+
+- Bar Anatomy
+- Rhyme Map
+- Meaning Layers
+- Bar Connections
+- Reference Frame
+- Verse Atlas
+- Guess the Bar
+- One Bar, Two Pictures
+
+Its governing rule is:
+
+> **The writing determines the visual. The visual never becomes evidence for the writing.**
+
+Poetic Piction consumes canonical song-analysis fields such as lyrics, bar analysis, figurative language, entendres, key bars, hottest bar, themes, references, and technical notes. It should persist derivative visual-study state separately rather than adding presentation-specific state to `song-soliloquy/v1.1`.
+
+See [`docs/POETIC_PICTION.md`](docs/POETIC_PICTION.md) and [`spec/poetic-piction-format-system-v1.json`](spec/poetic-piction-format-system-v1.json).
+
 ## 5. Canonical data contract
 
 The current schema is `song-soliloquy/v1.1`.
@@ -132,6 +173,8 @@ The JSON contains:
 - similar songs.
 
 The JSON is deliberately richer than a website view model. Presentation layers should select from it rather than mutate or invent its analytical content.
+
+Poetic Piction follows the same rule: it is a derivative visual-interpretation layer, not a replacement canonical schema.
 
 ## 6. Annotation integrity
 
