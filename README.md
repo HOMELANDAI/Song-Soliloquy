@@ -6,13 +6,14 @@ Song Soliloquy turns a song plus its source material into a rigorous, reusable a
 
 ## What the project is
 
-Song Soliloquy is not only a lyric-breakdown format. It is an end-to-end content system with five layers:
+Song Soliloquy is not only a lyric-breakdown format. It is an end-to-end content system with six layers:
 
 1. **Source & research layer** — lyrics supplied for analysis plus verified metadata and music-analysis inputs such as BPM, key/chords, samples, mood, structure, and cultural context.
-2. **Analysis engine** — song context, comprehensive bar analysis, whole-lyrics figurative-language and entendre detection, raw research notes, key bars, and a scored hottest bar.
+2. **Analysis engine / SUPPORT** — song context, comprehensive bar analysis, whole-lyrics figurative-language and entendre detection, raw research notes, key bars, and a scored hottest bar.
 3. **Canonical data layer** — one `song-soliloquy/v1.1` JSON object per song. The JSON is the source of truth for downstream products.
-4. **Publishing layer** — website song pages, inline lyric highlighting, SEO, related-song discovery, and Bar of the Day/ranking experiences.
-5. **Media layer** — NotebookLM source packs and questions, YouTube-ready angles/scripts, visual/B-roll concepts, and comparison segments.
+4. **Poetic Piction / SIGHT** — a downstream visual-interpretation system that translates supported lyric meaning into anchored visual formats without modifying the canonical song analysis.
+5. **Publishing layer** — website song pages, inline lyric highlighting, SEO, related-song discovery, and Bar of the Day/ranking experiences.
+6. **Media / MOTION layer** — NotebookLM source packs and questions, YouTube-ready angles/scripts, Poetic Piction motion handoff, visual/B-roll concepts, and comparison segments.
 
 ## Governing principle
 
@@ -47,6 +48,7 @@ Song-Soliloquy/
 ├── spec/
 │   ├── SONG_SOLILOQUY_MASTER_SPEC_V5.md
 │   ├── song-soliloquy.schema.json
+│   ├── poetic-piction-format-system-v1.json
 │   └── DATA_INTEGRITY.md
 ├── docs/
 │   ├── ANALYSIS_WORKFLOW.md
@@ -54,6 +56,7 @@ Song-Soliloquy/
 │   ├── NOTEBOOKLM_WORKFLOW.md
 │   ├── YOUTUBE_WORKFLOW.md
 │   ├── WEBSITE_ARCHITECTURE.md
+│   ├── POETIC_PICTION.md
 │   └── ROADMAP.md
 ├── examples/
 │   └── README.md
@@ -102,6 +105,8 @@ This turns the catalog into a discoverable knowledge graph rather than a flat ar
 **YouTube:** deep-dive episodes built from the canonical analysis, with a recurring Connections segment linking musical and lyrical DNA across records.
 
 **NotebookLM / private media:** lyrics as evidence, analysis as the primary intelligence layer, and structured source packs/questions as the discussion layer.
+
+**Poetic Piction:** visual lyric interpretation using the Lyric Spine and eight formats: Bar Anatomy, Rhyme Map, Meaning Layers, Bar Connections, Reference Frame, Verse Atlas, Guess the Bar, and One Bar, Two Pictures. See [`docs/POETIC_PICTION.md`](docs/POETIC_PICTION.md).
 
 **Future:** catalog-wide similarity engine, artist dashboards, reference index, sample lineage maps, rhyme-technique taxonomy, playlists, voting, and premium/private programming.
 
