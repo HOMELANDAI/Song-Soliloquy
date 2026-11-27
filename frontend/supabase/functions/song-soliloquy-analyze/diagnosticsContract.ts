@@ -369,7 +369,20 @@ export function validateDiagnostics(
     }
   });
 
-  arr<KeyBar>(d.key_bars).forEach((kb, i) => checkAnchors(kb?.anchors, `/key_bars/${i}/anchors`));
+  const keyBars = arr<KeyBar>(d.key_bars);
+  const keyBarAnchors = new Set<string>();
+  keyBars.forEach((kb, i) => {
+    const path = `/key_bars/${i}/anchors`;
+    const anchors = checkAnchors(kb?.anchors, path);
+    const key = JSON.stringify(anchors.map((anchor) => [anchor?.line_id, anchor?.start, anchor?.end]));
+    if (ctx.requestedScope !== "full_song" && keyBarAnchors.has(key)) {
+      err("DUPLICATE_KEY_BAR", path, "A selected expression may only appear once in the key bars.");
+    }
+    keyBarAnchors.add(key);
+  });
+  if (ctx.requestedScope === "single_line" && keyBars.length !== 1) {
+    err("SINGLE_LINE_KEY_BAR", "/key_bars", "A single-line evaluation requires exactly one key bar.");
+  }
   arr<Quotable>(d.quotables).forEach((q, i) => checkAnchors(q?.anchors, `/quotables/${i}/anchors`));
 
   // Hottest bar: exactly one anchored winner whose rubric totals correctly, or null with a reason.
@@ -394,7 +407,7 @@ export function validateDiagnostics(
       err("UNVERIFIED_RECORDING_CLAIM", "/source_context/source_basis", "No recording was analyzed; the source basis is text_only.");
     }
     if (sc.scope !== ctx.requestedScope) {
-      warn("SCOPE_MISMATCH", "/source_context/scope", `Requested scope was ${ctx.requestedScope}.`);
+      err("SCOPE_MISMATCH", "/source_context/scope", `Requested scope was ${ctx.requestedScope}.`);
     }
   }
 

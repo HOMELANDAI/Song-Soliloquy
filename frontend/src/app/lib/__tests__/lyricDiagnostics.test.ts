@@ -275,3 +275,14 @@ describe("multi-line structural diagnostics", () => {
     );
   });
 });
+
+it("rejects a scope swap and duplicate key bars in a line evaluation", async () => {
+  const source = await lockSource(SECTIONS);
+  const fixture = validFixture(source);
+  const key = { anchors: [a("V1.L01", "paid my dues")], classifications: ["wordplay"], reason: "Uses an idiom." };
+  fixture.key_bars = [key, structuredClone(key)];
+  const result = validateDiagnostics(fixture, source, { ...CTX, requestedScope: "single_line" });
+  expect(result.validation.errors.map((issue) => issue.code)).toEqual(
+    expect.arrayContaining(["SCOPE_MISMATCH", "DUPLICATE_KEY_BAR", "SINGLE_LINE_KEY_BAR"]),
+  );
+});

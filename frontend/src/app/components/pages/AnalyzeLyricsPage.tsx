@@ -21,7 +21,7 @@ const STEPS = [
 function friendlyError(error: unknown): string {
   const message = error instanceof EngineInvocationError ? error.detail.backendError : error instanceof Error ? error.message : String(error);
   if (/mode must be one of/i.test(message)) {
-    return "The deployed engine doesn't support Analyze Lyrics yet. Deploy song-soliloquy-analyze 1.3.0 or newer.";
+    return "The deployed engine doesn't support Analyze Lyrics yet. The production function must advertise scoped diagnostics.";
   }
   return message;
 }
@@ -83,7 +83,7 @@ export function AnalyzeLyricsPage() {
   const activeId = current ? runId(current.run) : null;
   const disabledReason =
     supportsDiagnostics === false
-      ? `Analyze Lyrics needs engine 1.3.0 or newer — the deployed engine is ${engine.engineVersion ?? "older"}. Deploy song-soliloquy-analyze to enable it.`
+      ? `The deployed engine (${engine.engineVersion ?? "unknown version"}) does not advertise scoped diagnostics.`
       : null;
 
   return (

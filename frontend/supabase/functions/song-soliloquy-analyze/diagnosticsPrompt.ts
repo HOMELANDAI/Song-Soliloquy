@@ -35,7 +35,7 @@ export function buildDiagnosticsEnvelope(
   source: LockedSource,
   metadata: DiagnosticsSourceMetadata,
   scope: DiagnosticsScope,
-  options: { allowReferenceResearch: boolean },
+  options: { allowReferenceResearch: boolean; evaluatedPerformer?: string | null },
 ) {
   return {
     mode: "lyric_diagnostics",
@@ -44,6 +44,7 @@ export function buildDiagnosticsEnvelope(
     source_id: source.source_id,
     scope,
     metadata,
+    evaluated_performer: options.evaluatedPerformer ?? null,
     lyrics: source.sections.map((s) => ({ section_id: s.section_id, label: s.label, lines: s.lines })),
     total_line_count: source.total_line_count,
     recording_verified: false,
@@ -77,6 +78,7 @@ export const DIAGNOSTICS_SYSTEM_PROMPT = [
   RUNTIME_DIRECTIVE,
   ADVANCED_WORDPLAY_GUIDANCE,
   BAR_COUPLING_GUIDANCE,
+  "Evaluate the chosen source on its own merits with the existing rubric. Never infer the evaluated performer from the primary artist or featured list. Use the supplied evaluated_performer credit if known. Do not discount short selections or inherit a parent rating. The hottest-bar score is for the individual expression. In Single Line, evaluate that line directly and use one key bar anchored to it.",
   "",
   `Respond only with the JSON object defined by the supplied ${DIAGNOSTICS_SCHEMA_VERSION} schema.`,
 ].join("\n");

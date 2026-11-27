@@ -114,6 +114,7 @@ export async function runLyricDiagnostics(
         schema_version: res.schema_version,
         model: res.model ?? null,
         completed_at: new Date().toISOString(),
+        evaluated_performer: res.evaluated_performer ?? null,
       };
     }
     opts.onProgress?.({ stage: res?.stage ?? "in_progress", elapsedMs: Date.now() - startedAt, source });

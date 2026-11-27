@@ -5,7 +5,7 @@ import { isEliteScore } from "../../lib/hotBar";
 import { RUBRIC, type HottestBar } from "../../lib/diagnostics/types";
 import { AnchorQuote, Empty, Field, StatusPill } from "./primitives";
 
-export function HottestBarPanel({ bar, limitations }: { bar: HottestBar | null; limitations: string[] }) {
+export function HottestBarPanel({ bar, limitations, singleLine = false }: { bar: HottestBar | null; limitations: string[]; singleLine?: boolean }) {
   if (!bar) {
     return <Empty>No hottest bar was selected.{limitations.length ? ` ${limitations[0]}` : ""}</Empty>;
   }
@@ -28,7 +28,7 @@ export function HottestBarPanel({ bar, limitations }: { bar: HottestBar | null; 
           </div>
           <AnchorQuote anchors={bar.anchors} size="lg" />
           <div className="mt-6 grid gap-4 md:grid-cols-2">
-            <Field label="Why it wins">{bar.why_it_wins}</Field>
+            <Field label={singleLine ? "Why it earns this score" : "Why it wins"}>{bar.why_it_wins}</Field>
             <Field label="Surface meaning">{bar.surface_meaning}</Field>
             <Field label="Deeper read">{bar.deeper_read}</Field>
             <Field label="Technical craft">{bar.technical_craft}</Field>

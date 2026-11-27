@@ -32,7 +32,7 @@ const MODES: { value: LyricsMode; label: string }[] = [
 
 function downloadJson(run: DiagnosticsRun) {
   // Lyrics come from the locked source, never from a second generated copy (spec §11.2).
-  const payload = { source: run.source, diagnostics: run.diagnostics, validation: run.validation, engine_version: run.engine_version, model: run.model, completed_at: run.completed_at };
+  const payload = { evaluated_performer: run.evaluated_performer ?? null, source: run.source, diagnostics: run.diagnostics, validation: run.validation, engine_version: run.engine_version, model: run.model, completed_at: run.completed_at };
   const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
   const a = Object.assign(document.createElement("a"), { href: url, download: `lyric-diagnostics-${run.source.source_id}.json` });
   a.click();
@@ -70,7 +70,8 @@ export function DiagnosticsReport({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="mb-2 font-mono-meta text-[10px] uppercase tracking-[0.22em] text-gold">Lyric diagnostics · Engine V{run.diagnostics_engine_version}</div>
-          <h2 className="font-display text-4xl leading-tight text-offwhite md:text-5xl">{runTitle(run, input)}</h2>
+          <h2 className="font-display text-4xl leading-tight text-offwhite md:text-5xl">{ctx.scope === "single_line" ? "Line Evaluation" : runTitle(run, input)}</h2>
+          {run.evaluated_performer && <p className="mt-2 text-sm text-parchment">Evaluated performer · {run.evaluated_performer}</p>}
           {credits.length > 0 && <p className="mt-2 text-sm text-smoke">{credits.join(" · ")}</p>}
           <div className="mt-3 flex flex-wrap gap-1.5">
             <Pill tone={d.export_status === "complete" ? "ok" : "warn"}>{d.export_status}</Pill>
@@ -206,8 +207,8 @@ export function DiagnosticsReport({
         <SelectionLists keyBars={d.key_bars} quotables={d.quotables} />
       </ReportSection>
 
-      <ReportSection id="dx-hottest" eyebrow="§4.6 scoring rubric" title="Hottest bar">
-        <HottestBarPanel bar={d.hottest_bar} limitations={d.limitations} />
+      <ReportSection id="dx-hottest" eyebrow="§4.6 scoring rubric" title={ctx.scope === "single_line" ? "Line score" : "Hottest bar"}>
+        <HottestBarPanel bar={d.hottest_bar} limitations={d.limitations} singleLine={ctx.scope === "single_line"} />
       </ReportSection>
 
       <ReportSection id="dx-synthesis" eyebrow="§4.7 prevailing wisdom" title="Synthesis">

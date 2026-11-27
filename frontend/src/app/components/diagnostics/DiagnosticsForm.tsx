@@ -72,7 +72,8 @@ export function DiagnosticsForm({
   const preview = useMemo(() => previewLock(value.lyrics), [value.lyrics]);
   const tooLong = value.lyrics.length > MAX_CHARS;
   const setMeta = (key: keyof DiagnosticsMetadataInput, v: string) => onChange({ ...value, metadata: { ...value.metadata, [key]: v } });
-  const canSubmit = !running && preview.lines > 0 && !tooLong && !disabledReason;
+  const invalidSingleLine = value.scope === "single_line" && preview.lines !== 1;
+  const canSubmit = !running && !invalidSingleLine && preview.lines > 0 && !tooLong && !disabledReason;
   const mmss = `${Math.floor(elapsedMs / 60000)}:${String(Math.floor((elapsedMs % 60000) / 1000)).padStart(2, "0")}`;
 
   return (
@@ -85,7 +86,7 @@ export function DiagnosticsForm({
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-1.5 block font-mono-meta text-[10px] uppercase tracking-wider text-smoke">Artist</span>
+          <span className="mb-1.5 block font-mono-meta text-[10px] uppercase tracking-wider text-smoke">Primary recording artist</span>
           <Input value={value.metadata.artist} onChange={(e) => setMeta("artist", e.target.value)} placeholder="Optional — unknown stays unknown" disabled={running} />
         </label>
         <label className="block">
@@ -94,6 +95,11 @@ export function DiagnosticsForm({
         </label>
       </div>
 
+      <label className="block">
+        <span className="mb-1.5 block font-mono-meta text-[10px] uppercase tracking-wider text-smoke">Evaluated performer</span>
+        <Input value={value.metadata.evaluated_performer ?? ""} onChange={(e) => setMeta("evaluated_performer", e.target.value)} placeholder="Optional, including a featured artist" maxLength={200} disabled={running} />
+      </label>
+      {invalidSingleLine && preview.lines > 0 && <p role="status" className="text-sm text-smoke">Single Line requires exactly one lyric line.</p>}
       <details className="group rounded-lg border border-white/8 bg-black/20 px-4 py-3">
         <summary className="cursor-pointer select-none font-mono-meta text-[10px] uppercase tracking-wider text-smoke marker:text-gold group-open:mb-3">
           More source details

@@ -36,6 +36,7 @@ import type {
 /** Form values as typed; the server normalizes blanks to null. */
 export interface DiagnosticsMetadataInput {
   artist: string;
+  evaluated_performer?: string;
   song: string;
   project: string;
   featured_artists: string;
@@ -60,6 +61,7 @@ export interface DiagnosticsRun {
   schema_version: string;
   model: string | null;
   completed_at: string;
+  evaluated_performer?: string | null;
 }
 
 export const SCOPE_OPTIONS: { value: DiagnosticsScope; label: string }[] = [

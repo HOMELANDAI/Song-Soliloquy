@@ -3,6 +3,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { DEEP_DIVE_GUIDANCE, withDeepDiveGuidance } from "./engineGuidance.ts";
 import {
   DIAGNOSTICS_ENGINE_VERSION,
+  DIAGNOSTICS_SCOPES,
   DIAGNOSTICS_MODEL_SCHEMA,
   DIAGNOSTICS_SCHEMA_VERSION,
   finalizeDiagnostics,
@@ -337,11 +338,14 @@ function openAIRequestBody(userPrompt: string, schemaName: string, schema: AnyRe
     text: { format: { type: "json_schema", name: schemaName, strict: true, schema } },
   };
 }
-async function startOpenAIBackground(userPrompt: string, schemaName: string, schema: AnyRecord, systemPrompt = GENERAL_SYSTEM_PROMPT, maxOutputTokens = 32000): Promise<AnyRecord> {
+async function startOpenAIBackground(userPrompt: string, schemaName: string, schema: AnyRecord, systemPrompt = GENERAL_SYSTEM_PROMPT, maxOutputTokens = 32000, jobContext?: string): Promise<AnyRecord> {
   const response = await fetch("https://api.openai.com/v1/responses", {
     method: "POST",
     headers: openAIHeaders(),
-    body: JSON.stringify(openAIRequestBody(userPrompt, schemaName, schema, systemPrompt, maxOutputTokens)),
+    body: JSON.stringify({
+      ...openAIRequestBody(userPrompt, schemaName, schema, systemPrompt, maxOutputTokens),
+      ...(jobContext ? { metadata: { song_soliloquy_diagnostics_context: jobContext } } : {}),
+    }),
   });
   const payload = await response.json();
   if (!response.ok) throw new Error(payload?.error?.message || `OpenAI background start failed with HTTP ${response.status}.`);
@@ -466,6 +470,8 @@ Deno.serve(async (req: Request) => {
         schema_version: DIAGNOSTICS_SCHEMA_VERSION,
         engine_version: DIAGNOSTICS_ENGINE_VERSION,
         schema_sha256: LYRIC_DIAGNOSTICS_SCHEMA_SHA256,
+        scopes: DIAGNOSTICS_SCOPES.filter((scope) => scope !== "unknown"),
+        evaluated_performer: true,
         recording_analysis: false,
         reference_research: false,
       },
@@ -582,29 +588,43 @@ Deno.serve(async (req: Request) => {
     if (!lyrics.length) return respond({ ok: false, error: "Lyrics are required for this mode." }, 400);
     if (lyricsCharCount(lyrics) > MAX_LYRIC_CHARS) return respond({ ok: false, error: `Lyrics exceed ${MAX_LYRIC_CHARS} characters.` }, 413);
 
-    const scope = isDiagnosticsScope(body?.scope) ? body.scope : "full_song";
+    const scope = body.scope ?? "full_song";
+    if (!isDiagnosticsScope(scope) || scope === "unknown") {
+      return respond({ ok: false, error: "Select Full Song, Verse, Passage, or Single Line." }, 400);
+    }
+    if (scope === "single_line" && lyrics.reduce((count, section) => count + section.lines.length, 0) !== 1) {
+      return respond({ ok: false, error: "Single Line requires exactly one lyric line." }, 400);
+    }
     const metadata = normalizeDiagnosticsMetadata(body?.metadata);
     const source = await lockSource(lyrics);
+    const suppliedPerformer = body?.metadata?.evaluated_performer;
+    const evaluatedPerformer = typeof suppliedPerformer === "string" ? suppliedPerformer.trim().slice(0, 200) || null : null;
+    const envelope = buildDiagnosticsEnvelope(source, metadata, scope, {
+      allowReferenceResearch: body?.allow_reference_research === true,
+      evaluatedPerformer,
+    });
+    const contextBytes = new TextEncoder().encode(JSON.stringify(envelope));
+    const hash = await crypto.subtle.digest("SHA-256", contextBytes);
+    const jobContext = Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, "0")).join("");
     const base = {
       engine_version: ENGINE_VERSION,
       diagnostics_engine_version: DIAGNOSTICS_ENGINE_VERSION,
       schema_version: DIAGNOSTICS_SCHEMA_VERSION,
       model,
       source,
+      evaluated_performer: evaluatedPerformer,
     };
 
     if (mode === "diagnostics") {
       if (!Deno.env.get("OPENAI_API_KEY")) return respond({ ok: false, error: "Analysis engine is deployed but OPENAI_API_KEY is not configured in Supabase Edge Function secrets.", ...base }, 503);
       try {
-        const envelope = buildDiagnosticsEnvelope(source, metadata, scope, {
-          allowReferenceResearch: body?.allow_reference_research === true,
-        });
         const started = await startOpenAIBackground(
           diagnosticsUserPrompt(envelope),
           "song_soliloquy_lyric_diagnostics_v1",
           DIAGNOSTICS_MODEL_SCHEMA,
           DIAGNOSTICS_SYSTEM_PROMPT,
           DIAGNOSTICS_MAX_OUTPUT_TOKENS,
+          jobContext,
         );
         return respond({ ok: true, pending: true, mode, ...base, job: { diagnostics_response_id: started.id }, stage: String(started.status ?? "queued") }, 202);
       } catch (error) {
@@ -617,6 +637,9 @@ Deno.serve(async (req: Request) => {
     if (!responseId) return respond({ ok: false, error: "A valid diagnostics_response_id is required." }, 400);
     try {
       const state = await retrieveOpenAIResponse(responseId);
+      if (state?.metadata?.song_soliloquy_diagnostics_context !== jobContext) {
+        return respond({ ok: false, pending: false, mode, ...base, error: "This job does not match the submitted lyrics, scope, or credits. Start a new analysis with the intended selection." }, 409);
+      }
       const status = String(state?.status ?? "unknown");
       if (status === "queued" || status === "in_progress") {
         return respond({ ok: true, pending: true, mode, ...base, job: { diagnostics_response_id: responseId }, stage: status }, 202);
@@ -639,7 +662,7 @@ Deno.serve(async (req: Request) => {
         pending: false,
         mode,
         ...base,
-        diagnostics: finalizeDiagnostics(diagnostics, validation),
+        diagnostics: finalizeDiagnostics({ ...diagnostics, source_context: { ...diagnostics.source_context, metadata } }, validation),
         validation,
         analysis_guidance: { version: DEEP_DIVE_GUIDANCE.version, sha256: DEEP_DIVE_GUIDANCE.sha256 },
         schema_sha256: LYRIC_DIAGNOSTICS_SCHEMA_SHA256,
