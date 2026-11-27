@@ -1,0 +1,47 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   Theme 01 — Noir Gold Archive
+   Near-black · Charcoal cards · Burnished gold accent · Parchment text
+   Mood: noir lyric archive · evidence board · rap scholar notebook
+   ════════════════════════════════════════════════════════════════════════════ */
+
+html[data-theme="noir-gold-archive"] {
+  /* ── Surfaces ─────────────────────────────────────────────────────────── */
+  --ss-bg-main:     #050505;
+  --ss-bg-elevated: #101010;
+  --ss-bg-panel:    #151515;
+  --ss-bg-glass:    rgba(21, 21, 21, 0.72);
+
+  /* ── Typography ───────────────────────────────────────────────────────── */
+  --ss-text-primary:   #F2EEE7;
+  --ss-text-secondary: #D8C7A1;
+  --ss-text-muted:     #9A9A9A;
+
+  /* ── Accents ──────────────────────────────────────────────────────────── */
+  --ss-accent-primary:    #C9A44C;   /* burnished gold */
+  --ss-accent-secondary:  #D6B35A;   /* bright gold */
+  --ss-accent-emotional:  #7A1F1F;   /* blood red */
+  --ss-accent-technical:  #9A9A9A;   /* smoke grey */
+
+  /* ── Borders ──────────────────────────────────────────────────────────── */
+  --ss-border-subtle: rgba(201, 164, 76, 0.14);
+  --ss-border-strong: rgba(201, 164, 76, 0.72);
+
+  /* ── Glow ─────────────────────────────────────────────────────────────── */
+  --ss-glow-primary:   rgba(201, 164, 76, 0.22);
+  --ss-glow-secondary: rgba(122, 31, 31, 0.18);
+
+  /* ── Hero effects (tagline glow, falling streaks) — burnished gold ────── */
+  --ss-fx-glow:        #D6B35A;
+  --ss-fx-hot:         #FFE7A3;
+  --ss-fx-streak:      #C9A44C;
+  --ss-fx-streak-head: #FFF0C2;
+
+  /* ── State ────────────────────────────────────────────────────────────── */
+  --ss-danger:  #7A1F1F;
+  --ss-success: #7C8F5B;
+  --ss-warning: #C9A44C;
+
+  /* ── Live/OBS specific ───────────────────────────────────────────────── */
+  --ss-live: #e05050;
+  --ss-rec:  #c04040;
+}

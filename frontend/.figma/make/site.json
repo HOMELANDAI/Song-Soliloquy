@@ -1,0 +1,10 @@
+{
+  "description": "Explore rap lyrics and song metadata through immersive analysis, designed for serious fans, creators, and historians seeking deep cultural insights.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

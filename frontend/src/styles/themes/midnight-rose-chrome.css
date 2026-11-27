@@ -1,0 +1,48 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   Theme 02 — Midnight Matte / Rose Chrome
+   Deep matte midnight-blue · Rose-gold accent · Chrome technical finish
+   Mood: luxury studio cockpit · live-analysis · broadcast-ready
+   ════════════════════════════════════════════════════════════════════════════ */
+
+:root,
+html[data-theme="midnight-rose-chrome"] {
+  /* ── Surfaces ─────────────────────────────────────────────────────────── */
+  --ss-bg-main:     #030B1A;
+  --ss-bg-elevated: #061225;
+  --ss-bg-panel:    #0B1B31;
+  --ss-bg-glass:    rgba(8, 26, 51, 0.72);
+
+  /* ── Typography ───────────────────────────────────────────────────────── */
+  --ss-text-primary:   #F4F7FA;
+  --ss-text-secondary: #B9C4D0;
+  --ss-text-muted:     #7F8EA0;
+
+  /* ── Accents ──────────────────────────────────────────────────────────── */
+  --ss-accent-primary:    #B76E79;   /* rose-gold */
+  --ss-accent-secondary:  #D8A0A8;   /* soft rose */
+  --ss-accent-emotional:  #E7C2B8;   /* warm champagne */
+  --ss-accent-technical:  #D7DEE8;   /* cool chrome */
+
+  /* ── Borders ──────────────────────────────────────────────────────────── */
+  --ss-border-subtle: rgba(215, 222, 232, 0.18);
+  --ss-border-strong: rgba(183, 110, 121, 0.72);
+
+  /* ── Glow ─────────────────────────────────────────────────────────────── */
+  --ss-glow-primary:   rgba(183, 110, 121, 0.24);
+  --ss-glow-secondary: rgba(169, 199, 232, 0.12);
+
+  /* ── Hero effects (tagline glow, falling streaks) — rose gold ─────────── */
+  --ss-fx-glow:        #D89A8E;
+  --ss-fx-hot:         #F6D5CB;
+  --ss-fx-streak:      #C98479;
+  --ss-fx-streak-head: #FBE3DA;
+
+  /* ── State ────────────────────────────────────────────────────────────── */
+  --ss-danger:  #9B3E4A;
+  --ss-success: #8FBDA1;
+  --ss-warning: #E7C2B8;
+
+  /* ── Live/OBS specific ───────────────────────────────────────────────── */
+  --ss-live:    #CF5F6B;
+  --ss-rec:     #B85A65;
+}

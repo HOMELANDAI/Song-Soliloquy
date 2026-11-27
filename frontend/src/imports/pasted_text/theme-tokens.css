@@ -1,0 +1,153 @@
+Create these Figma components:
+
+- Theme Toggle
+- Theme Selector Dropdown
+- Appearance Settings Panel
+- Theme Preview Card
+- Overlay Theme Lock Control
+- Custom Theme Coming Soon Card
+
+---
+
+# Figma / Builder Patch Prompt
+
+Paste this into Figma Make or the builder:
+
+```text
+Add the alternate Song Soliloquy skin as a global theme toggle without changing the approved layout.
+
+The existing Song Soliloquy interface, upload workflow, Library, Song Detail page, parser, slug resolver, Supabase plan, OBS Live Studio layer, overlay routes, and motion layer must remain intact. This patch only adds a theme/skin system.
+
+Create a dual-skin system similar to light/dark mode, but branded for Song Soliloquy:
+
+1. Theme 01 — Noir Gold Archive
+   - Near-black background
+   - Charcoal cards
+   - Burnished gold accents
+   - Parchment text
+   - Noir archive / rap scholar notebook mood
+
+2. Theme 02 — Midnight Matte / Rose Chrome
+   - Deep matte midnight-blue background
+   - Matte navy panels
+   - Rose-gold emotional accents
+   - Chrome technical accents
+   - Luxury studio cockpit / live-presentation mood
+
+Default the app to Theme 02 — Midnight Matte / Rose Chrome.
+
+Add a Theme Toggle in the top navigation with the label “Skin.” The options should be “Midnight Rose” and “Noir Gold.” Add a fuller Appearance settings page with App Skin, Presentation Skin, Overlay Skin, Motion Mode, Reset to Default, and future Custom Theme placeholders.
+
+Build the theme system using semantic design tokens and CSS variables. Do not hard-code colors inside components. Components should use variables like --ss-bg-main, --ss-bg-panel, --ss-text-primary, --ss-accent-primary, --ss-accent-technical, --ss-border-subtle, and --ss-glow-primary.
+
+Apply the active app theme through a root attribute:
+<html data-theme="midnight-rose-chrome">
+or
+<html data-theme="noir-gold-archive">
+
+Create a ThemeProvider that loads the preference from localStorage key song-soliloquy.themePreference.v1, falls back to midnight-rose-chrome, updates without page reload, and never mutates song data or route data.
+
+Do not save theme choices inside song records. Theme is presentation state, not song data.
+
+Add separate theme scopes:
+- App Theme for normal website pages
+- Presentation Theme for Presentation Mode
+- Overlay Theme for OBS Browser Source overlays
+
+Live Studio safety rule: changing the app skin must not unexpectedly change active OBS overlay skins during a live stream. Add “Lock Overlay Skin During Stream.” Overlay routes can accept a theme URL parameter, such as ?theme=midnight-rose-chrome or ?theme=noir-gold-archive.
+
+Make motion theme-aware. Hottest Bar glow, lyric scan, key bar pulses, connection web nodes, and overlay animations should use theme tokens, not hard-coded colors.
+
+Add Figma variables with two modes:
+- Noir Gold Archive
+- Midnight Matte / Rose Chrome
+
+Add components:
+- Theme Toggle
+- Theme Selector Dropdown
+- Appearance Settings Panel
+- Theme Preview Card
+- Overlay Theme Lock Control
+- Custom Theme Coming Soon Card
+
+Acceptance criteria:
+1. The layout does not change.
+2. Upload, Library, SongDetail, parser, slug resolver, Supabase path, OBS integration, and motion layer still work.
+3. Theme switching happens instantly without page reload.
+4. User preference persists in localStorage.
+5. Authenticated users can optionally sync preference to Supabase profile later.
+6. OBS overlay theme can be locked separately from app theme.
+7. Presentation Mode can use its own theme preference.
+8. Components use semantic tokens, not hard-coded palette values.
+9. The app defaults to Midnight Matte / Rose Chrome.
+10. Noir Gold Archive remains available as an alternate skin.
+```
+
+---
+
+# Developer Acceptance Tests
+
+## Theme Toggle
+
+- User changes from Midnight Rose to Noir Gold.
+- Page colors update immediately.
+- Route does not change.
+- Song data does not reload.
+- Refresh keeps selected theme.
+
+## Library
+
+- Upload file.
+- Library card appears.
+- Switch theme.
+- Click Library card.
+- Song page opens correctly.
+
+## Song Detail
+
+- Open Song Detail.
+- Switch theme.
+- Bar cards, Hottest Bar, Key Bars, NotebookLM, and YouTube Angle all update visually.
+- Analysis content remains unchanged.
+
+## Motion Layer
+
+- Switch theme while motion layer is active.
+- Hottest Bar glow changes token colors.
+- Motion settings remain unchanged.
+
+## OBS Overlay
+
+- Set App Theme to Noir Gold.
+- Set Overlay Theme to Midnight Rose.
+- Open overlay URL.
+- Overlay uses Midnight Rose.
+- App remains Noir Gold.
+
+## Live Safety
+
+- Start stream or simulate live state.
+- Attempt to change overlay theme.
+- App asks for confirmation before applying overlay theme change.
+
+---
+
+# Build Order
+
+1. Add theme tokens and two CSS theme files.
+2. Add ThemeProvider and localStorage persistence.
+3. Add ThemeToggle to top navigation.
+4. Convert core components to semantic tokens.
+5. Add Appearance settings page.
+6. Add overlay theme support.
+7. Add Presentation Mode theme support.
+8. Add Supabase user preference sync later.
+9. Add custom theme builder later.
+
+---
+
+# Definition of Done
+
+This patch is complete when Song Soliloquy can switch between **Midnight Matte / Rose Chrome** and **Noir Gold Archive** from a visible Skin toggle, while every existing page and feature continues to work exactly as before.
+
+The toggle should feel like a premium brand feature, not a developer setting.

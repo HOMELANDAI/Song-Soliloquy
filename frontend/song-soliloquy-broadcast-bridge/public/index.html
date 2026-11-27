@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Song Soliloquy · Broadcast Bridge</title>
+<style>
+  body { margin: 0; background: #060c1a; color: #e8ecf6; font: 14px/1.5 system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 18px; }
+  h1 { font: 26px Georgia, serif; margin: 0 0 4px; } .k { font: 10px monospace; letter-spacing: .2em; text-transform: uppercase; color: #d4927a; }
+  section { background: #0c1428; border: 1px solid rgba(180,200,235,.16); border-radius: 12px; padding: 16px; margin-top: 14px; }
+  button, input { font: 12px monospace; border-radius: 7px; border: 1px solid rgba(180,200,235,.32); background: rgba(255,255,255,.04); color: inherit; padding: 7px 11px; }
+  button { cursor: pointer; } button:disabled { opacity: .4; cursor: not-allowed; } .live { border-color: #e05050; color: #ffb3b3; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; } li { display: flex; justify-content: space-between; gap: 8px; align-items: center; border: 1px solid rgba(180,200,235,.16); border-radius: 8px; padding: 6px 10px; }
+  li.on { border-color: #e05050; } pre { white-space: pre-wrap; font: 11px monospace; color: #aab6d3; max-height: 200px; overflow: auto; }
+</style>
+</head>
+<body>
+<main>
+  <div class="k">Song Soliloquy</div>
+  <h1>Broadcast Bridge</h1>
+  <p>Local control page served by the bridge (same origin — no hosted-browser localhost restrictions). Pair with the code shown in the bridge terminal.</p>
+  <section>
+    <div class="k">Health</div>
+    <pre id="health">loading…</pre>
+  </section>
+  <section>
+    <div class="k">Pair</div>
+    <input id="code" placeholder="Pairing code" autocomplete="off" /> <button id="pair">Pair</button> <span id="pstate">not paired</span>
+  </section>
+  <section>
+    <div class="k">Status</div>
+    <pre id="status">—</pre>
+    <button id="rec" disabled>Start recording</button>
+    <button id="stream" class="live" disabled>Start stream…</button>
+  </section>
+  <section>
+    <div class="k">Scenes</div>
+    <ul id="scenes"><li>Pair to load scenes.</li></ul>
+  </section>
+</main>
+<script type="module">
+  const $ = (id) => document.getElementById(id);
+  let ws, seq = 0, status = {}; const pending = new Map();
+  const call = (method, ...args) => new Promise((resolve, reject) => { const id = `ui-${++seq}`; pending.set(id, { resolve, reject }); ws.send(JSON.stringify({ type: "call", id, method, args })); setTimeout(() => pending.delete(id) && reject(new Error("timeout")), 10000); });
+  async function health() { $("health").textContent = JSON.stringify(await (await fetch("/health")).json(), null, 2); }
+  async function refresh() {
+    try {
+      status = await call("getStatus");
+      $("status").textContent = JSON.stringify(status, null, 2);
+      $("rec").disabled = status.recording === null; $("rec").textContent = status.recording ? "Stop recording" : "Start recording";
+      $("stream").disabled = status.streaming === null; $("stream").textContent = status.streaming ? "Stop stream" : "Start stream…";
+      const scenes = await call("getScenes");
+      $("scenes").replaceChildren(...scenes.map((s) => { const li = document.createElement("li"); li.className = s.name === status.programScene ? "on" : ""; li.textContent = s.name; const b = document.createElement("button"); b.textContent = "Switch"; b.disabled = s.name === status.programScene; b.onclick = () => call("setScene", s.id).then(refresh, (e) => alert(e.message)); li.append(b); return li; }));
+    } catch (e) { $("status").textContent = e.message; }
+  }
+  $("pair").onclick = () => {
+    ws?.close();
+    ws = new WebSocket(`ws://${location.host}/control`);
+    ws.onopen = () => ws.send(JSON.stringify({ type: "pair", code: $("code").value.trim() }));
+    ws.onclose = (e) => ($("pstate").textContent = `closed (${e.code})`);
+    ws.onmessage = (e) => {
+      const m = JSON.parse(e.data);
+      if (m.type === "paired") { $("pstate").textContent = "paired"; refresh(); }
+      else if (m.type === "response") { const p = pending.get(m.id); pending.delete(m.id); m.ok ? p?.resolve(m.result) : p?.reject(new Error(m.message)); }
+      else if (m.type === "event") refresh();
+    };
+  };
+  $("rec").onclick = () => call(status.recording ? "stopRecording" : "startRecording").then(refresh, (e) => alert(e.message));
+  $("stream").onclick = () => { if (!status.streaming && !confirm("Start a PUBLIC stream now?")) return; call(status.streaming ? "stopStreaming" : "startStreaming").then(refresh, (e) => alert(e.message)); };
+  health(); setInterval(health, 5000);
+</script>
+</body>
+</html>

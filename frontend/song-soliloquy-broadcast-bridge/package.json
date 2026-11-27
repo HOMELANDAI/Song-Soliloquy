@@ -1,0 +1,16 @@
+{
+  "name": "song-soliloquy-broadcast-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local companion bridge between Song Soliloquy Live Studio and OBS Studio or Streamlabs Desktop on the creator's machine.",
+  "type": "module",
+  "bin": { "song-soliloquy-broadcast-bridge": "src/server.mjs" },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": { "node": ">=18.17" },
+  "dependencies": {
+    "ws": "8.18.3"
+  }
+}

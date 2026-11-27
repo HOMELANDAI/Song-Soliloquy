@@ -1,0 +1,793 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "song-soliloquy/lyric-diagnostics-v1"
+    },
+    "engine_version": {
+      "const": "2.0"
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "export_status": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "incomplete"
+      ]
+    },
+    "missing_required_fields": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "source_context": {
+      "type": "object",
+      "properties": {
+        "metadata": {
+          "type": "object",
+          "properties": {
+            "artist": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "song": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "project": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "featured_artists": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "producer": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "release_date": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "version": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "artist",
+            "song",
+            "project",
+            "featured_artists",
+            "producer",
+            "release_date",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "full_song",
+            "verse",
+            "passage",
+            "single_line",
+            "unknown"
+          ]
+        },
+        "source_basis": {
+          "type": "string",
+          "enum": [
+            "text_only",
+            "recording_verified",
+            "mixed"
+          ]
+        },
+        "overall_mood": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "narrator": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "themes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "central_tension": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "metadata",
+        "scope",
+        "source_basis",
+        "overall_mood",
+        "narrator",
+        "themes",
+        "central_tension"
+      ],
+      "additionalProperties": false
+    },
+    "song_synopsis": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "reviewed_line_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "total_line_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reviewed_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "reviewed_line_ids",
+        "total_line_count",
+        "reviewed_count"
+      ],
+      "additionalProperties": false
+    },
+    "bar_analysis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "anchors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/anchor"
+            },
+            "minItems": 1
+          },
+          "unit_type": {
+            "type": "string",
+            "enum": [
+              "line",
+              "musical_bar",
+              "couplet",
+              "passage"
+            ]
+          },
+          "breakdown": {
+            "type": "string",
+            "minLength": 1
+          },
+          "deeper_read": {
+            "type": "string",
+            "minLength": 1
+          },
+          "technical_notes": {
+            "type": "string",
+            "minLength": 1
+          },
+          "why_it_hits": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "anchors",
+          "unit_type",
+          "breakdown",
+          "deeper_read",
+          "technical_notes",
+          "why_it_hits"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "devices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/anchor"
+            },
+            "minItems": 1
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "meaning_layers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "meaning": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "meaning",
+                "evidence"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "mechanism": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "support_status": {
+            "type": "string",
+            "enum": [
+              "supported",
+              "possible",
+              "unresolved"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "anchors",
+          "types",
+          "meaning_layers",
+          "mechanism",
+          "confidence",
+          "support_status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "rhyme_maps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "section_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "end_scheme": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "line_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "end_span": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/rhyme_span"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "internal_spans": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/rhyme_span"
+                  }
+                }
+              },
+              "required": [
+                "line_id",
+                "end_span",
+                "internal_spans"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "technical_effect": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verification": {
+            "type": "string",
+            "enum": [
+              "recording_verified",
+              "provisional_text_only",
+              "unresolved"
+            ]
+          }
+        },
+        "required": [
+          "section_id",
+          "end_scheme",
+          "lines",
+          "technical_effect",
+          "verification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cultural_references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "anchors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/anchor"
+            },
+            "minItems": 1
+          },
+          "entity_or_work": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reference_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "factual_context": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "relevant_date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lyric_relevance": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "verification": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "user_supplied",
+              "unverified",
+              "unresolved"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "accessed_date": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "url",
+                "accessed_date"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "anchors",
+          "entity_or_work",
+          "category",
+          "reference_type",
+          "factual_context",
+          "relevant_date",
+          "lyric_relevance",
+          "confidence",
+          "verification",
+          "sources"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "key_bars": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "anchors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/anchor"
+            },
+            "minItems": 1
+          },
+          "classifications": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "anchors",
+          "classifications",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 10
+    },
+    "hottest_bar": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "anchors": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/anchor"
+              },
+              "minItems": 1
+            },
+            "selection_status": {
+              "const": "independent_editorial_selection"
+            },
+            "score": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "score_components": {
+              "type": "object",
+              "properties": {
+                "wordplay": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20
+                },
+                "originality": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20
+                },
+                "technical_construction": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 15
+                },
+                "emotional_philosophical_force": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 15
+                },
+                "quotability": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10
+                },
+                "delivery_potential": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10
+                },
+                "representation": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10
+                }
+              },
+              "required": [
+                "wordplay",
+                "originality",
+                "technical_construction",
+                "emotional_philosophical_force",
+                "quotability",
+                "delivery_potential",
+                "representation"
+              ],
+              "additionalProperties": false
+            },
+            "score_basis": {
+              "type": "string",
+              "enum": [
+                "recording_verified",
+                "provisional_text_only",
+                "mixed"
+              ]
+            },
+            "why_it_wins": {
+              "type": "string",
+              "minLength": 1
+            },
+            "surface_meaning": {
+              "type": "string",
+              "minLength": 1
+            },
+            "deeper_read": {
+              "type": "string",
+              "minLength": 1
+            },
+            "technical_craft": {
+              "type": "string",
+              "minLength": 1
+            },
+            "emotional_philosophical_weight": {
+              "type": "string",
+              "minLength": 1
+            },
+            "discussion_value": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "anchors",
+            "selection_status",
+            "score",
+            "score_components",
+            "score_basis",
+            "why_it_wins",
+            "surface_meaning",
+            "deeper_read",
+            "technical_craft",
+            "emotional_philosophical_weight",
+            "discussion_value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "quotables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "anchors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/anchor"
+            },
+            "minItems": 1
+          },
+          "context_required": {
+            "type": "boolean"
+          },
+          "use_note": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "anchors",
+          "context_required",
+          "use_note"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 10
+    },
+    "points_of_analysis": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "food_for_thought": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^The prevailing wisdom is that\\b"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "engine_version",
+    "source_id",
+    "export_status",
+    "missing_required_fields",
+    "limitations",
+    "source_context",
+    "song_synopsis",
+    "coverage",
+    "bar_analysis",
+    "devices",
+    "rhyme_maps",
+    "cultural_references",
+    "key_bars",
+    "hottest_bar",
+    "quotables",
+    "points_of_analysis",
+    "food_for_thought"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:song-soliloquy:lyric-diagnostics:v1",
+  "title": "Song Soliloquy Lyric Diagnostics V1",
+  "description": "Proposed website Mode B response schema. Validate semantic accuracy, source anchors, coverage, scores, completeness, verification claims and chronology separately against engine master V2.0. Do not use as the existing song-soliloquy/v1.1 importer. Adapt supported keywords if the chosen model API requires a subset of JSON Schema; enforce the full schema server-side.",
+  "$defs": {
+    "anchor": {
+      "type": "object",
+      "properties": {
+        "line_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phrase": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "end": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "required": [
+        "line_id",
+        "phrase",
+        "start",
+        "end"
+      ],
+      "additionalProperties": false
+    },
+    "rhyme_span": {
+      "type": "object",
+      "properties": {
+        "anchor": {
+          "$ref": "#/$defs/anchor"
+        },
+        "family": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rhyme_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "verification": {
+          "type": "string",
+          "enum": [
+            "recording_verified",
+            "provisional_text_only",
+            "unresolved"
+          ]
+        }
+      },
+      "required": [
+        "anchor",
+        "family",
+        "rhyme_type",
+        "confidence",
+        "verification"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

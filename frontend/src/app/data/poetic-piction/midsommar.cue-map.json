@@ -1,0 +1,469 @@
+{
+  "song": "Midsommar",
+  "artist": "Ransom & Nicholas Craven",
+  "lyrics": [
+    {
+      "id": "L01",
+      "text": "It’s well documented, I quit and I came back stronger"
+    },
+    {
+      "id": "L02",
+      "text": "A trail Pac was headed (Facts)"
+    },
+    {
+      "id": "L03",
+      "text": "You spend ya time tryna convince 'em that you not pathetic"
+    },
+    {
+      "id": "L04",
+      "text": "It’s top genetics over rocks and relics"
+    },
+    {
+      "id": "L05",
+      "text": "I drop aesthetics over Nicholas soul samples, he chops and edits (Craven)"
+    },
+    {
+      "id": "L06",
+      "text": "Do not forget it, stop the credits, I’ma make a movie"
+    },
+    {
+      "id": "L07",
+      "text": "What I developed, stop and relish, it’s the greatest beauty"
+    },
+    {
+      "id": "L08",
+      "text": "My pain is spooky, horrorfying even"
+    },
+    {
+      "id": "L09",
+      "text": "I was here consoling my mother the entire evening"
+    },
+    {
+      "id": "L10",
+      "text": "Looked out the window, heard some shots"
+    },
+    {
+      "id": "L11",
+      "text": "Then some tires screeching"
+    },
+    {
+      "id": "L12",
+      "text": "The dead is never respected, we admire breathing"
+    },
+    {
+      "id": "L13",
+      "text": "Yeah, a peace of mind that’s what I am seeking"
+    },
+    {
+      "id": "L14",
+      "text": "But ain’t no peace in ya mind when you inside a precinct"
+    },
+    {
+      "id": "L15",
+      "text": "In order for you to win, you must acquire defense"
+    },
+    {
+      "id": "L16",
+      "text": "I’ve been talking to ya soul this entire sequence"
+    },
+    {
+      "id": "L17",
+      "text": "Talk to me"
+    }
+  ],
+  "cues": [
+    {
+      "id": "C01",
+      "lineId": "L01",
+      "lineIndex": 0,
+      "phrase": "It’s well documented",
+      "start": 0,
+      "end": 20,
+      "zone": "archive",
+      "label": "Documented comeback",
+      "note": "First the record: the speaker presents his return as established."
+    },
+    {
+      "id": "C02",
+      "lineId": "L01",
+      "lineIndex": 0,
+      "phrase": "I quit and I came back stronger",
+      "start": 22,
+      "end": 53,
+      "zone": "archive",
+      "label": "Return with more strength",
+      "note": "The opening emphasis is on renewal rather than an unbroken career."
+    },
+    {
+      "id": "C03",
+      "lineId": "L02",
+      "lineIndex": 1,
+      "phrase": "A trail Pac was headed",
+      "start": 0,
+      "end": 22,
+      "zone": "path",
+      "label": "Lineage and direction",
+      "note": "A Pac allusion frames a possible artistic trajectory; no specific biographical event is asserted."
+    },
+    {
+      "id": "C04",
+      "lineId": "L03",
+      "lineIndex": 2,
+      "phrase": "convince 'em",
+      "start": 24,
+      "end": 36,
+      "zone": "status",
+      "label": "Appearance versus proof",
+      "note": "This tension sets up the claim that ability speaks more convincingly than an image."
+    },
+    {
+      "id": "C05",
+      "lineId": "L04",
+      "lineIndex": 3,
+      "phrase": "top genetics",
+      "start": 5,
+      "end": 17,
+      "zone": "dna",
+      "label": "Ability as inheritance",
+      "note": "The image expresses competitive rhetoric about innate ability, not a biological claim."
+    },
+    {
+      "id": "C06",
+      "lineId": "L04",
+      "lineIndex": 3,
+      "phrase": "rocks and relics",
+      "start": 23,
+      "end": 39,
+      "zone": "dna",
+      "label": "Substance versus objects",
+      "note": "The contrast places embodied talent above external status markers; the objects stay ambiguous."
+    },
+    {
+      "id": "C07",
+      "lineId": "L05",
+      "lineIndex": 4,
+      "phrase": "Nicholas soul samples",
+      "start": 23,
+      "end": 44,
+      "zone": "studio",
+      "label": "Soul in the production",
+      "note": "The beat-making motif begins here, before soul becomes an address to the listener."
+    },
+    {
+      "id": "C08",
+      "lineId": "L05",
+      "lineIndex": 4,
+      "phrase": "he chops and edits",
+      "start": 46,
+      "end": 64,
+      "zone": "studio",
+      "label": "Constructing the record",
+      "note": "The production process becomes part of the verse’s creative vocabulary."
+    },
+    {
+      "id": "C09",
+      "lineId": "L06",
+      "lineIndex": 5,
+      "phrase": "stop the credits",
+      "start": 18,
+      "end": 34,
+      "zone": "cinema",
+      "label": "Stop the ending",
+      "note": "The art behaves like a movie refusing its closing titles."
+    },
+    {
+      "id": "C10",
+      "lineId": "L06",
+      "lineIndex": 5,
+      "phrase": "I’ma make a movie",
+      "start": 36,
+      "end": 53,
+      "zone": "cinema",
+      "label": "Cinematic self-definition",
+      "note": "The speaker casts his creative ambition in filmmaking terms."
+    },
+    {
+      "id": "C11",
+      "lineId": "L07",
+      "lineIndex": 6,
+      "phrase": "What I developed",
+      "start": 0,
+      "end": 16,
+      "zone": "cinema",
+      "label": "What was made",
+      "note": "The cinematic echo of “developed” is possible, not an established extra meaning.",
+      "pair": {
+        "name": "MOTIF",
+        "otherCue": 9,
+        "expl": "Movie/credits/developed form a cinema vocabulary."
+      }
+    },
+    {
+      "id": "C12",
+      "lineId": "L07",
+      "lineIndex": 6,
+      "phrase": "greatest beauty",
+      "start": 44,
+      "end": 59,
+      "zone": "beauty",
+      "label": "The beautiful surface",
+      "note": "The beautiful result precedes the turn toward what it contains emotionally."
+    },
+    {
+      "id": "C13",
+      "lineId": "L08",
+      "lineIndex": 7,
+      "phrase": "My pain is spooky",
+      "start": 0,
+      "end": 17,
+      "zone": "horror",
+      "label": "Pain pictured as horror",
+      "note": "The scene darkens because the source describes pain through horror vocabulary."
+    },
+    {
+      "id": "C14",
+      "lineId": "L08",
+      "lineIndex": 7,
+      "phrase": "horrorfying even",
+      "start": 19,
+      "end": 35,
+      "zone": "horror",
+      "label": "Genre becomes feeling",
+      "note": "Spelling follows the submitted lyric exactly."
+    },
+    {
+      "id": "C15",
+      "lineId": "L09",
+      "lineIndex": 8,
+      "phrase": "consoling my mother",
+      "start": 11,
+      "end": 30,
+      "zone": "mother",
+      "label": "The scene becomes intimate",
+      "note": "The lyric establishes comfort and care, but not the cause of her distress.",
+      "pair": {
+        "name": "CONTINUATION",
+        "otherCue": 12,
+        "expl": "The horror language gives way to a scene of care."
+      }
+    },
+    {
+      "id": "C16",
+      "lineId": "L10",
+      "lineIndex": 9,
+      "phrase": "heard some shots",
+      "start": 23,
+      "end": 39,
+      "zone": "street",
+      "label": "A sound beyond the window",
+      "note": "A visual flash marks heard violence without depicting a shooter or victim."
+    },
+    {
+      "id": "C17",
+      "lineId": "L11",
+      "lineIndex": 10,
+      "phrase": "tires screeching",
+      "start": 10,
+      "end": 26,
+      "zone": "street",
+      "label": "Sound implies motion",
+      "note": "Tire sounds continue the moment without identifying those involved.",
+      "pair": {
+        "name": "CONTINUATION",
+        "otherCue": 15,
+        "expl": "Tires are heard after shots; the actors remain unspecified."
+      }
+    },
+    {
+      "id": "C18",
+      "lineId": "L12",
+      "lineIndex": 11,
+      "phrase": "The dead is never respected",
+      "start": 0,
+      "end": 27,
+      "zone": "mortality",
+      "label": "Who receives respect?",
+      "note": "This is the narrator’s judgment, not a universal factual statement."
+    },
+    {
+      "id": "C19",
+      "lineId": "L12",
+      "lineIndex": 11,
+      "phrase": "admire breathing",
+      "start": 32,
+      "end": 48,
+      "zone": "mortality",
+      "label": "Breath as life",
+      "note": "Breathing stands for living presence in the speaker’s contrast."
+    },
+    {
+      "id": "C20",
+      "lineId": "L13",
+      "lineIndex": 12,
+      "phrase": "peace of mind",
+      "start": 8,
+      "end": 21,
+      "zone": "peace",
+      "label": "The desired state",
+      "note": "Mental peace is the explicit aspiration."
+    },
+    {
+      "id": "C21",
+      "lineId": "L14",
+      "lineIndex": 13,
+      "phrase": "inside a precinct",
+      "start": 39,
+      "end": 56,
+      "zone": "precinct",
+      "label": "The setting blocks the wish",
+      "note": "The next line contradicts the possibility of peace in this setting.",
+      "pair": {
+        "name": "CONTRAST",
+        "otherCue": 19,
+        "expl": "Peace sought in one line, then opposed by the precinct setting."
+      }
+    },
+    {
+      "id": "C22",
+      "lineId": "L15",
+      "lineIndex": 14,
+      "phrase": "acquire defense",
+      "start": 34,
+      "end": 49,
+      "zone": "defense",
+      "label": "Protection before victory",
+      "note": "Defense has a possible legal echo after “precinct,” without naming a case."
+    },
+    {
+      "id": "C23",
+      "lineId": "L16",
+      "lineIndex": 15,
+      "phrase": "ya soul",
+      "start": 21,
+      "end": 28,
+      "zone": "soul",
+      "label": "Returning to soul",
+      "note": "The word returns from the producer’s soul samples as an address to inner life.",
+      "pair": {
+        "name": "CALLBACK",
+        "otherCue": 6,
+        "expl": "The word “soul” returns from sample source to the listener."
+      }
+    },
+    {
+      "id": "C24",
+      "lineId": "L16",
+      "lineIndex": 15,
+      "phrase": "entire sequence",
+      "start": 34,
+      "end": 49,
+      "zone": "soul",
+      "label": "The performance as a whole",
+      "note": "The cinematic motif may echo here; the message is aimed at the listener."
+    },
+    {
+      "id": "C25",
+      "lineId": "L17",
+      "lineIndex": 16,
+      "phrase": "Talk to me",
+      "start": 0,
+      "end": 10,
+      "zone": "soul",
+      "label": "An invitation to answer",
+      "note": "The closing invitation turns a monologue toward dialogue."
+    }
+  ],
+  "artZones": {
+    "archive": {
+      "x": 49,
+      "y": 19,
+      "label": "The comeback / documented history",
+      "scene": "archive"
+    },
+    "path": {
+      "x": 46,
+      "y": 30,
+      "label": "A path and a reference",
+      "scene": "archive"
+    },
+    "status": {
+      "x": 44,
+      "y": 43,
+      "label": "Status versus substance",
+      "scene": "DNA"
+    },
+    "dna": {
+      "x": 50,
+      "y": 48,
+      "label": "Ability pictured as genetics",
+      "scene": "DNA"
+    },
+    "studio": {
+      "x": 22,
+      "y": 82,
+      "label": "Craven / soul sample construction",
+      "scene": "studio"
+    },
+    "cinema": {
+      "x": 70,
+      "y": 28,
+      "label": "Credits, cinema and creation",
+      "scene": "cinema"
+    },
+    "beauty": {
+      "x": 58,
+      "y": 50,
+      "label": "Beauty and disturbance coexist",
+      "scene": "cinema"
+    },
+    "horror": {
+      "x": 68,
+      "y": 49,
+      "label": "Pain framed as horror",
+      "scene": "horror"
+    },
+    "mother": {
+      "x": 83,
+      "y": 43,
+      "label": "Presence and care",
+      "scene": "mother"
+    },
+    "street": {
+      "x": 72,
+      "y": 62,
+      "label": "Offscreen sound / street danger",
+      "scene": "street"
+    },
+    "mortality": {
+      "x": 45,
+      "y": 81,
+      "label": "Mortality, memory and breath",
+      "scene": "mortality"
+    },
+    "peace": {
+      "x": 61,
+      "y": 73,
+      "label": "The search for peace",
+      "scene": "peace"
+    },
+    "precinct": {
+      "x": 91,
+      "y": 59,
+      "label": "Precinct / obstruction of peace",
+      "scene": "precinct"
+    },
+    "defense": {
+      "x": 91,
+      "y": 78,
+      "label": "Protection and preparedness",
+      "scene": "defense"
+    },
+    "soul": {
+      "x": 67,
+      "y": 89,
+      "label": "The song as direct human contact",
+      "scene": "soul"
+    }
+  },
+  "demo_status": "illustrative_timing_no_audio"
+}

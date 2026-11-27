@@ -1,0 +1,9 @@
+{
+  "bind": "127.0.0.1",
+  "port": 4466,
+  "provider": "obs",
+  "obs": { "host": "127.0.0.1", "port": 4455 },
+  "streamlabs": { "host": "127.0.0.1", "port": 59650 },
+  "allowedOrigins": ["https://songsoliloquy.com", "http://localhost:3000"],
+  "requestTimeoutMs": 6000
+}
