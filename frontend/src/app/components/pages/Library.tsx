@@ -1,5 +1,5 @@
-import { useMemo, useState, type ReactNode } from "react";
-import { Search, LayoutGrid, List, SlidersHorizontal, Loader2, Database, Settings } from "lucide-react";
+import { useId, useMemo, useState, type ReactNode } from "react";
+import { Search, LayoutGrid, List, SlidersHorizontal, ChevronDown, Loader2, Database, Settings } from "lucide-react";
 import { getCurrentRole } from "../../lib/permissions/permissionsStore";
 import { canAccessAdmin } from "../../lib/permissions/permissionsTypes";
 import { Link } from "react-router";
@@ -21,6 +21,8 @@ export function Library() {
   const [sortKey, setSortKey] = useState<SortKey>("newest");
   const [query, setQuery] = useState("");
   const [view, setView] = useState<View>("grid");
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const filterPanelId = useId();
   const [activeFilters, setActiveFilters] = useState<Set<string>>(new Set());
 
   // Build filter pills from the corpus (moods + themes + producers).
@@ -82,7 +84,7 @@ export function Library() {
         );
       return matchesQuery && matchesFilters;
     });
-  }, [analyses, query, activeFilters]);
+  }, [publicAnalyses, query, activeFilters, sortKey]);
 
   return (
     <div className="mx-auto max-w-[1400px] px-5 py-14">
@@ -115,7 +117,20 @@ export function Library() {
             className="h-11 border-white/10 bg-white/[0.03] pl-10 text-offwhite placeholder:text-smoke/60"
           />
         </div>
+        <Button
+          type="button"
+          variant="outline"
+          aria-expanded={filtersOpen}
+          aria-controls={filterPanelId}
+          onClick={() => setFiltersOpen((open) => !open)}
+          className="h-11 gap-2 self-start lg:self-auto"
+        >
+          <SlidersHorizontal className="size-4" aria-hidden="true" />
+          Filters{activeFilters.size > 0 ? ` (${activeFilters.size})` : ""}
+          <ChevronDown className={cn("size-4 transition-transform", filtersOpen && "rotate-180")} aria-hidden="true" />
+        </Button>
         <select
+          aria-label="Sort analyses"
           value={sortKey}
           onChange={(e) => setSortKey(e.target.value as SortKey)}
           className="h-11 rounded-md border border-white/10 bg-black/30 px-3 font-mono-meta text-[11px] text-smoke"
@@ -135,40 +150,50 @@ export function Library() {
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2">
-        <span className="flex items-center gap-1.5 font-mono-meta text-[11px] uppercase tracking-wider text-smoke">
-          <SlidersHorizontal className="size-3.5" /> Filters
-        </span>
-        {filters.map((f) => {
-          const active = activeFilters.has(f.value);
-          return (
-            <button
-              key={f.group + f.value}
-              onClick={() => toggleFilter(f.value)}
-              className={cn(
-                "rounded-full border px-3 py-1 font-mono-meta text-[11px] transition-colors",
-                active
-                  ? "border-gold bg-gold text-primary-foreground"
-                  : "border-white/12 text-smoke hover:border-gold/40 hover:text-parchment"
-              )}
-            >
-              {f.value}
-            </button>
-          );
-        })}
-        {activeFilters.size > 0 && (
+      <div id={filterPanelId} role="region" aria-label="Library filters" hidden={!filtersOpen}>
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          {filters.map((f) => {
+            const active = activeFilters.has(f.value);
+            return (
+              <button
+                key={f.group + f.value}
+                type="button"
+                aria-pressed={active}
+                aria-label={`${f.group}: ${f.value}`}
+                onClick={() => toggleFilter(f.value)}
+                className={cn(
+                  "rounded-full border px-3 py-1 font-mono-meta text-[11px] transition-colors",
+                  active
+                    ? "border-gold bg-gold text-primary-foreground"
+                    : "border-white/12 text-smoke hover:border-gold/40 hover:text-parchment"
+                )}
+              >
+                {f.value}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="mt-6 flex flex-wrap items-center gap-2 font-mono-meta text-xs text-smoke">
+        <p role="status">{results.length} {results.length === 1 ? "analysis" : "analyses"}</p>
+        {[...activeFilters].map((filter) => (
           <button
-            onClick={() => setActiveFilters(new Set())}
-            className="font-mono-meta text-[11px] text-gold hover:underline"
+            key={filter}
+            type="button"
+            aria-label={`Remove filter ${filter}`}
+            className="rounded-full border border-gold/30 px-2 py-1 text-parchment hover:border-gold"
+            onClick={() => toggleFilter(filter)}
           >
-            Clear
+            {filter} <span aria-hidden="true">×</span>
+          </button>
+        ))}
+        {activeFilters.size > 0 && (
+          <button type="button" onClick={() => setActiveFilters(new Set())} className="text-gold hover:underline">
+            Clear all
           </button>
         )}
       </div>
-
-      <p className="mt-6 font-mono-meta text-xs text-smoke">
-        {results.length} {results.length === 1 ? "analysis" : "analyses"}
-      </p>
 
       {loading ? (
         <div className="mt-16 flex flex-col items-center gap-3 text-smoke">
