@@ -11,6 +11,8 @@ import {
   DEEP_DIVE_GUIDANCE,
   withDeepDiveGuidance,
 } from "../../../../supabase/functions/song-soliloquy-analyze/engineGuidance.ts";
+import { ADVANCED_WORDPLAY_GUIDANCE } from "../../../../supabase/functions/song-soliloquy-analyze/advancedWordplayGuidance.ts";
+import { DIAGNOSTICS_SYSTEM_PROMPT } from "../../../../supabase/functions/song-soliloquy-analyze/diagnosticsPrompt.ts";
 import { engineVersionAtLeast } from "../songSoliloquyEngine";
 
 // Vitest runs from the project root (jsdom's import.meta.url is not a file URL).
@@ -73,5 +75,13 @@ describe("engineVersionAtLeast", () => {
     expect(engineVersionAtLeast("other-engine/2.0.0", MIN)).toBe(false);
     expect(engineVersionAtLeast(null, MIN)).toBe(false);
     expect(engineVersionAtLeast("garbage", MIN)).toBe(false);
+  });
+});
+
+describe("advanced wordplay guidance", () => {
+  it("uses the same recognition rules in both song passes and scoped diagnostics", () => {
+    expect(withDeepDiveGuidance("existing instructions", "general_analysis")).toContain(ADVANCED_WORDPLAY_GUIDANCE);
+    expect(withDeepDiveGuidance("existing instructions", "language_audit")).toContain(ADVANCED_WORDPLAY_GUIDANCE);
+    expect(DIAGNOSTICS_SYSTEM_PROMPT).toContain(ADVANCED_WORDPLAY_GUIDANCE);
   });
 });

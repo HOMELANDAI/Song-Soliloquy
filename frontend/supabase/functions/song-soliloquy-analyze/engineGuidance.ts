@@ -1,3 +1,5 @@
+import { BAR_COUPLING_GUIDANCE } from "./barCouplingGuidance.ts";
+import { ADVANCED_WORDPLAY_GUIDANCE } from "./advancedWordplayGuidance.ts";
 import {
   DEEP_DIVE_ENGINE_V2_BYTES,
   DEEP_DIVE_ENGINE_V2_MARKDOWN,
@@ -58,6 +60,8 @@ export function withDeepDiveGuidance(baseInstructions: string, pass: GuidancePas
     "=== SUPPLEMENTAL ANALYTICAL GUIDANCE: DEEP DIVE & LYRIC DIAGNOSTICS ENGINE V2.0 ===",
     SHARED_RULES,
     PASS_RULES[pass],
+    ADVANCED_WORDPLAY_GUIDANCE,
+    BAR_COUPLING_GUIDANCE,
     "",
     "=== BEGIN V2.0 OPERATING SPECIFICATION (verbatim) ===",
     DEEP_DIVE_ENGINE_V2_MARKDOWN,

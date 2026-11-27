@@ -295,6 +295,14 @@ export function validateDiagnostics(
   let lastBar = -1;
   arr<BarUnit>(d.bar_analysis).forEach((unit, i) => {
     const list = checkAnchors(unit?.anchors, `/bar_analysis/${i}/anchors`);
+    if (unit?.unit_type === "couplet") {
+      const ids = [...new Set(list.map((anchor) => anchor?.line_id))];
+      const first = lines.get(ids[0]);
+      const second = lines.get(ids[1]);
+      if (ids.length !== 2 || !first || !second || first.section_id !== second.section_id || second.order !== first.order + 1) {
+        err("COUPLET_LINES", `/bar_analysis/${i}/anchors`, "A textual couplet requires two consecutive lines from the same section.");
+      }
+    }
     if (list[0] && lines.has(list[0].line_id)) {
       const pos = position(list[0]);
       if (pos < lastBar) err("BAR_ORDER", `/bar_analysis/${i}`, "Bar analysis must follow source order.");
@@ -305,12 +313,15 @@ export function validateDiagnostics(
   const deviceIds = new Set<string>();
   arr<Device>(d.devices).forEach((device, i) => {
     const path = `/devices/${i}`;
-    checkAnchors(device?.anchors, `${path}/anchors`);
+    const anchors = checkAnchors(device?.anchors, `${path}/anchors`);
     if (typeof device?.id === "string") {
       if (deviceIds.has(device.id)) err("DEVICE_ID", `${path}/id`, `Duplicate device id ${device.id}.`);
       deviceIds.add(device.id);
     }
     const types = arr<string>(device?.types).map((t) => String(t).toLowerCase().replace(/[\s-]+/g, "_"));
+    if (types.includes("bar_coupling") && new Set(anchors.filter((a) => lines.has(a?.line_id)).map((a) => a.line_id)).size < 2) {
+      err("COUPLING_LINES", `${path}/anchors`, "A bar coupling requires at least two distinct evaluated lines.");
+    }
     const layers = arr<MeaningLayer>(device?.meaning_layers);
     const isDouble = types.includes("double_entendre");
     const isTriple = types.includes("triple_entendre");

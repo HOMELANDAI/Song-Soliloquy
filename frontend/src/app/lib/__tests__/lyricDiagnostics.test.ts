@@ -246,3 +246,32 @@ describe("diagnostics request", () => {
     expect(DIAGNOSTICS_SYSTEM_PROMPT).toContain("WEBSITE RUNTIME DIRECTIVE");
   });
 });
+
+describe("multi-line structural diagnostics", () => {
+  it("accepts a distributed connection without treating it as a couplet", async () => {
+    const source = await lockSource(SECTIONS);
+    const fixture = validFixture(source);
+    fixture.devices.push({
+      id: "D02", types: ["bar_coupling", "callback"],
+      anchors: [a("V1.L01", "paid my dues"), a("HOOK.L02", "time felt right")],
+      mechanism: "The end returns to the earlier idea of waiting for a payoff.",
+      meaning_layers: [{ meaning: "Waiting for a payoff", evidence: "paid my dues; time felt right" }], confidence: "medium", support_status: "possible",
+    });
+    expect(validateDiagnostics(fixture, source, CTX).validation.valid).toBe(true);
+    const pair = fixture.bar_analysis.find((unit) => unit.unit_type === "couplet")!;
+    pair.anchors = fixture.devices[1].anchors;
+    expect(validateDiagnostics(fixture, source, CTX).validation.errors).toEqual(
+      expect.arrayContaining([expect.objectContaining({ code: "COUPLET_LINES" })]),
+    );
+  });
+
+  it("rejects a coupling made from two phrases on a single line", async () => {
+    const source = await lockSource(SECTIONS);
+    const fixture = validFixture(source);
+    fixture.devices[0].types = ["bar_coupling", "linked_wordplay"];
+    fixture.devices[0].anchors = [a("V1.L02", "bank"), a("V1.L02", "interest")];
+    expect(validateDiagnostics(fixture, source, CTX).validation.errors).toEqual(
+      expect.arrayContaining([expect.objectContaining({ code: "COUPLING_LINES" })]),
+    );
+  });
+});

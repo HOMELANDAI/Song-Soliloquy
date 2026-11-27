@@ -1,3 +1,5 @@
+import { BAR_COUPLING_GUIDANCE } from "./barCouplingGuidance.ts";
+import { ADVANCED_WORDPLAY_GUIDANCE } from "./advancedWordplayGuidance.ts";
 import { DEEP_DIVE_ENGINE_V2_MARKDOWN } from "./deepDiveEngineV2.ts";
 import {
   DIAGNOSTICS_ENGINE_VERSION,
@@ -73,6 +75,8 @@ export const DIAGNOSTICS_SYSTEM_PROMPT = [
   "=== END V2.0 OPERATING SPECIFICATION ===",
   "",
   RUNTIME_DIRECTIVE,
+  ADVANCED_WORDPLAY_GUIDANCE,
+  BAR_COUPLING_GUIDANCE,
   "",
   `Respond only with the JSON object defined by the supplied ${DIAGNOSTICS_SCHEMA_VERSION} schema.`,
 ].join("\n");

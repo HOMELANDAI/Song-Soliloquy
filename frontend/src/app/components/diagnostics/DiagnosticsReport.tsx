@@ -52,6 +52,9 @@ export function DiagnosticsReport({
 }) {
   const d = run.diagnostics;
   const ctx = d.source_context;
+  const couplets = d.bar_analysis.filter((unit) => unit.unit_type === "couplet");
+  const couplings = d.devices.filter((device) => device.types.includes("bar_coupling"));
+  const hasStructure = couplets.length > 0 || couplings.length > 0;
   const [mode, setMode] = useState<LyricsMode>("devices");
   const [selectedDevice, setSelectedDevice] = useState<string | null>(d.devices[0]?.id ?? null);
   const device = d.devices.find((x) => x.id === selectedDevice) ?? null;
@@ -177,6 +180,19 @@ export function DiagnosticsReport({
       <ReportSection id="dx-devices" eyebrow="§4.2 wordplay & figurative language" title="Wordplay, entendres & devices" count={d.devices.length}>
         <DeviceGrid devices={d.devices} />
       </ReportSection>
+
+      {hasStructure && run.validation.valid && (
+        <ReportSection id="dx-structure" eyebrow="Sound & structure" title="Couplets and bar couplings">
+          {couplets.length > 0 && <>
+            <h3 className="mb-2 text-sm text-parchment">Couplets</h3>
+            <BarUnitList units={couplets} />
+          </>}
+          {couplings.length > 0 && <>
+            <h3 className="my-2 text-sm text-parchment">Bar Couplings</h3>
+            <DeviceGrid devices={couplings} />
+          </>}
+        </ReportSection>
+      )}
 
       <ReportSection id="dx-rhyme" eyebrow="§4.3 sound & structure" title="Rhyme map" count={d.rhyme_maps.length}>
         <RhymeMaps maps={d.rhyme_maps} />
